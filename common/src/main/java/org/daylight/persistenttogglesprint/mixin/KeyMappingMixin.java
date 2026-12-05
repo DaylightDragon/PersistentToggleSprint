@@ -1,0 +1,27 @@
+package org.daylight.persistenttogglesprint.mixin;
+
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import org.daylight.persistenttogglesprint.data.Data;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(KeyMapping.class)
+public class KeyMappingMixin {
+    @Inject(
+            method = "isDown",
+            at = @At("RETURN"),
+            cancellable = true
+    )
+    private void forceSprintDown(CallbackInfoReturnable<Boolean> cir) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.options != null && (Object) this == mc.options.keySprint) {
+            if (mc.screen == null && mc.options.toggleSprint().get() && Data.SPRINT_STATE_ON) {
+                cir.setReturnValue(true);
+            }
+        }
+    }
+}
+

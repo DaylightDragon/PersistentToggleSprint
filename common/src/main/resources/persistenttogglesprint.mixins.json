@@ -6,7 +6,8 @@
   "client": [
     "ClientInputAccessor",
     "KeyboardInputMixin",
-    "KeyMappingAccessor"
+    "KeyMappingAccessor",
+    "KeyMappingMixin"
   ],
   "mixins": [
   ],
