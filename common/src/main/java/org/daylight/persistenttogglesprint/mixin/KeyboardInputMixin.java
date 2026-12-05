@@ -54,5 +54,7 @@ public class KeyboardInputMixin {
                 accessor.persistentToggleSprint$keyPresses().shift(),
                 Data.SPRINT_STATE_ON
         ));
+
+        System.out.println(accessor.persistentToggleSprint$keyPresses());
     }
 }

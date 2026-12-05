@@ -17,16 +17,19 @@ iconFile = "assets/persistenttogglesprint/icon.png"
 [[dependencies.persistenttogglesprint]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.3,)"
+versionRange = "[21.2,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.persistenttogglesprint]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.3,)"
+versionRange = "[1.21.2,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[mixins]]
 config = "persistenttogglesprint.mixins.json"
+
+[[mixins]]
+config = "neoforge-persistenttogglesprint.mixins.json"

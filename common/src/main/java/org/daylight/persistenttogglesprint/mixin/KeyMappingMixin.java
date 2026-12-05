@@ -18,8 +18,10 @@ public class KeyMappingMixin {
     private void forceSprintDown(CallbackInfoReturnable<Boolean> cir) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.options != null && (Object) this == mc.options.keySprint) {
+//            System.out.println("options.toggleSprint: " + mc.options.toggleSprint().get() + ", Data.SPRINT_STATE_ON: " + Data.SPRINT_STATE_ON);
             if (mc.screen == null && mc.options.toggleSprint().get() && Data.SPRINT_STATE_ON) {
                 cir.setReturnValue(true);
+//                System.out.println("Replaced key return");
             }
         }
     }
