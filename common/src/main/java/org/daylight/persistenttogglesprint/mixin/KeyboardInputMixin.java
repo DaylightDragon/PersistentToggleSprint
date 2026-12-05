@@ -33,7 +33,7 @@ public class KeyboardInputMixin {
 
         int key = ((KeyMappingAccessor) Minecraft.getInstance().options.keySprint).persistenttogglesprint$key().getValue();
 
-        boolean isDown = key != 0 && InputConstants.isKeyDown(key);
+        boolean isDown = key != 0 && InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), key);
 
         boolean pressed = isDown && !persistenttogglesprint$wasDown;
         persistenttogglesprint$wasDown = isDown;

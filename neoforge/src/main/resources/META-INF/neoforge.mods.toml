@@ -12,19 +12,19 @@ description = '''
 A mod that keeps Toggle Sprint state between sessions, world changes and other random reasons that reset it.
 Technically a separate implementation of toggle sprint in general
 '''
-logoFile = "assets/persistenttogglesprint/icon.png"
+iconFile = "assets/persistenttogglesprint/icon.png"
 
 [[dependencies.persistenttogglesprint]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0,)"
+versionRange = "[26.2.0,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.persistenttogglesprint]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[26.2,)"
 ordering = "NONE"
 side = "BOTH"
 
