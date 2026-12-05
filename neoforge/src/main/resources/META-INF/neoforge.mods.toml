@@ -17,14 +17,14 @@ iconFile = "assets/persistenttogglesprint/icon.png"
 [[dependencies.persistenttogglesprint]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.1.0,)"
+versionRange = "[21.11,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.persistenttogglesprint]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.1,)"
+versionRange = "[1.21.11,)"
 ordering = "NONE"
 side = "BOTH"
 
