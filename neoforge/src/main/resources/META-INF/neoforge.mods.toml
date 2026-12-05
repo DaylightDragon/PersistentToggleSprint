@@ -30,3 +30,6 @@ side = "BOTH"
 
 [[mixins]]
 config = "persistenttogglesprint.mixins.json"
+
+[[mixins]]
+config = "neoforge-persistenttogglesprint.mixins.json"

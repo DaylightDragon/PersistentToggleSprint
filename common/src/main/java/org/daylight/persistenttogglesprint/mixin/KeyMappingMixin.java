@@ -20,8 +20,8 @@ public class KeyMappingMixin {
         if (mc.options != null && (Object) this == mc.options.keySprint) {
             if (mc.screen == null && mc.options.toggleSprint().get() && Data.SPRINT_STATE_ON) {
                 cir.setReturnValue(true);
+//                System.out.println("Replaced key return");
             }
         }
     }
 }
-
