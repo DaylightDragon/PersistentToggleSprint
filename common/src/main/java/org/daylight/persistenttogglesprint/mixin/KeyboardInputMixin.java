@@ -3,8 +3,6 @@ package org.daylight.persistenttogglesprint.mixin;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.KeyboardInput;
-import net.minecraft.world.entity.player.Input;
-import org.daylight.persistenttogglesprint.PersistentToggleSprint;
 import org.daylight.persistenttogglesprint.data.Data;
 import org.daylight.persistenttogglesprint.data.PersistentStorage;
 import org.objectweb.asm.Opcodes;
@@ -21,12 +19,7 @@ public class KeyboardInputMixin {
 
     @Inject(
             method = "tick",
-            at = @At(
-                    value = "FIELD",
-                    target = "Lnet/minecraft/client/player/KeyboardInput;keyPresses:Lnet/minecraft/world/entity/player/Input;",
-                    opcode = Opcodes.PUTFIELD,
-                    shift = At.Shift.AFTER
-            )
+            at = @At("TAIL")
     )
     private void modifySprintKeyPress(CallbackInfo ci) {
         if(!Minecraft.getInstance().options.toggleSprint().get()) return;
@@ -42,19 +35,5 @@ public class KeyboardInputMixin {
             Data.SPRINT_STATE_ON = !Data.SPRINT_STATE_ON;
             PersistentStorage.saveSprintActive(Data.SPRINT_STATE_ON);
         }
-
-        ClientInputAccessor accessor = ((ClientInputAccessor) this);
-
-        accessor.persistentToggleSprint$setKeyPresses(new Input(
-                accessor.persistentToggleSprint$keyPresses().forward(),
-                accessor.persistentToggleSprint$keyPresses().backward(),
-                accessor.persistentToggleSprint$keyPresses().left(),
-                accessor.persistentToggleSprint$keyPresses().right(),
-                accessor.persistentToggleSprint$keyPresses().jump(),
-                accessor.persistentToggleSprint$keyPresses().shift(),
-                Data.SPRINT_STATE_ON
-        ));
-
-        System.out.println(accessor.persistentToggleSprint$keyPresses());
     }
 }
