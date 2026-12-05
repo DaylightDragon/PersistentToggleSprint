@@ -38,7 +38,7 @@ public class KeyboardInputMixin {
         boolean pressed = isDown && !persistenttogglesprint$wasDown;
         persistenttogglesprint$wasDown = isDown;
 
-        if (pressed && Minecraft.getInstance().screen == null) {
+        if (pressed && Minecraft.getInstance().gui.screen() == null) {
             Data.SPRINT_STATE_ON = !Data.SPRINT_STATE_ON;
             PersistentStorage.saveSprintActive(Data.SPRINT_STATE_ON);
         }
