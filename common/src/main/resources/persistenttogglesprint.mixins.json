@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "org.daylight.persistenttogglesprint.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "client": [
+    "ClientInputAccessor",
+    "KeyboardInputMixin",
+    "KeyMappingAccessor"
+  ],
+  "mixins": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

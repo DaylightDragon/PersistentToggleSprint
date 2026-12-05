@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "persistenttogglesprint",
+  "version": "${version}",
+  "name": "Persistent Toggle Sprint",
+  "description": "A mod that keeps Toggle Sprint state between sessions, world changes and other random reasons that reset it. Technically a separate implementation of toggle sprint in general",
+  "authors": [
+    "DaylightDragon"
+  ],
+  "contact": {
+    "sources": "https://github.com/DaylightDragon/PersistentToggleSprint"
+  },
+  "license": "MIT",
+  "icon": "assets/persistenttogglesprint/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "org.daylight.persistenttogglesprint.fabric.PersistentToggleSprintFabric"
+    ],
+    "client": [
+      "org.daylight.persistenttogglesprint.fabric.client.PersistentToggleSprintFabricClient"
+    ]
+  },
+  "mixins": [
+    "persistenttogglesprint.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+
+  }
+}

@@ -1,0 +1,32 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+issueTrackerURL = "https://github.com/DaylightDragon/PersistentToggleSprint/issues"
+license = "MIT"
+
+[[mods]]
+modId = "persistenttogglesprint"
+version = "${version}"
+displayName = "Persistent Toggle Sprint"
+authors = "DaylightDragon"
+description = '''
+A mod that keeps Toggle Sprint state between sessions, world changes and other random reasons that reset it.
+Technically a separate implementation of toggle sprint in general
+'''
+logoFile = "assets/persistenttogglesprint/icon.png"
+
+[[dependencies.persistenttogglesprint]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.3.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.persistenttogglesprint]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.3,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[mixins]]
+config = "persistenttogglesprint.mixins.json"
